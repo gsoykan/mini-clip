@@ -10,7 +10,7 @@ authors = [{ name = "Gurkan Soykan", email = "grkansoykan@gmail.com" }]
 dependencies = [
     # --------- pytorch --------- #
     "torch>=2.10.0",
-    "torchvision>=0.25.0",
+    "torchvision>=0.26.0",
     "lightning>=2.6.0",
     "torchmetrics>=1.8.0",
     # --------- hydra --------- #
@@ -19,11 +19,20 @@ dependencies = [
     "hydra-optuna-sweeper>=1.2.0",
     # --------- loggers --------- #
     "wandb>=0.24.0",
+    # --------- visualization --------- #
+    "matplotlib>=3.10.0",
+    # --------- augmentation --------- #
+    "albumentations>=2.0.0",
     # --------- others --------- #
     "rootutils>=1.0.7",
     "rich>=14.0",
     "python-dotenv>=1.0.0",
     "omegaconf>=2.3.0",
+    "seaborn>=0.13.2",
+    "scikit-learn>=1.8.0",
+    "ipykernel>=7.2.0",
+    "imageio[ffmpeg]>=2.37.3",
+    "transformers>=5.8.1",
 ]
 
 [project.optional-dependencies]
@@ -103,6 +112,11 @@ ignore = [
     "RUF012", # mutable class attributes should be annotated with ClassVar
     "UP035",  # deprecated typing imports (some needed for compatibility)
     "RET504", # unnecessary assignment before return
+    "N803",   # uppercase function args — B/D/N for tensor-shape conventions
+    "N806",   # uppercase vars in functions — B/N/H/W/C are PyTorch tensor-shape conventions
+    "N812",   # `import torch.nn.functional as F` / `albumentations as A` — established PyTorch/CV idioms
+    "RUF002", # ambiguous Unicode in docstrings — `×` reads better than `x` for dimensions
+    "RUF003", # ambiguous Unicode in comments — same reason
 ]
 
 [tool.ruff.lint.per-file-ignores]

@@ -1,0 +1,7 @@
+embedding_viz:
+  _target_: src.callbacks.embedding_viz_callback.EmbeddingVizCallback
+  probe_size: 200       # balanced val samples used as the fixed probe
+  every_n_steps: 10     # capture a frame every N global training steps (null = epoch-only)
+  tsne_max_iter: 500    # t-SNE iterations per frame — lower = faster, higher = cleaner
+  fps: 4                # GIF playback speed
+  output_subdir: embedding_viz

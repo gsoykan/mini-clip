@@ -10,6 +10,7 @@ repos:
       - id: check-yaml
       - id: check-toml
       - id: check-added-large-files
+        args: ['--maxkb=2048']  # bumped so notebook outputs (clip_inference, hf_clip_inference) pass
       - id: detect-private-key
       - id: debug-statements
       - id: check-case-conflict

@@ -1,0 +1,36 @@
+# @package _global_
+
+defaults:
+  - override /data: cifar_clip
+  - override /model: clip
+  - override /trainer: mps
+  - _self_
+
+tags: ["clip", "cifar10", "contrastive"]
+
+task_name: "clip_cifar10"
+
+trainer:
+  max_epochs: 10
+  precision: 32-true  # 16-mixed is unreliable on MPS
+
+# keep T_max in sync with trainer.max_epochs
+model:
+  scheduler:
+    T_max: ${trainer.max_epochs}
+
+data:
+  max_train_samples: 10000  # ~2 min on MPS; set null for full 45k run
+  num_workers: 0             # safest on macOS
+  batch_size: 256
+
+# Append the embedding-viz callback on top of whatever default callbacks are active.
+# Hydra merges dicts by key, so adding a new key here won't disturb model_checkpoint etc.
+callbacks:
+  embedding_viz:
+    _target_: src.callbacks.embedding_viz_callback.EmbeddingVizCallback
+    probe_size: 200       # balanced val samples used as the fixed probe
+    every_n_steps: 10     # frame every N global steps (null = epoch-only)
+    tsne_max_iter: 500    # t-SNE budget per frame
+    fps: 4                # GIF playback speed
+    output_subdir: embedding_viz

@@ -1,0 +1,9 @@
+_target_: src.data.cifar_clip_datamodule.CIFARCLIPDataModule
+
+data_dir: ${paths.data_dir}
+batch_size: 256 # keep large — InfoNCE needs many in-batch negatives
+train_val_split: [45_000, 5_000]
+num_workers: 4
+pin_memory: False
+max_train_samples: null # set e.g. 10000 for a fast demo run
+text_template: "a photo of a {}"

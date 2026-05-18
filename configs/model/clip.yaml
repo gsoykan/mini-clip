@@ -1,0 +1,50 @@
+_target_: src.models.clip_module.CLIPModule
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 3e-4
+  weight_decay: 1e-4
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.CosineAnnealingLR
+  _partial_: true
+  T_max: 10  # should match trainer.max_epochs
+
+image_encoder:
+  _target_: src.models.components.image_encoder.resnet_image_encoder.ResNetImageEncoder
+  embed_dim: 256
+  pretrained: false        # set true to see the "scale as secret ingredient" effect
+  freeze_backbone: false
+  projection_hidden_dim: 512
+
+text_encoder:
+  _target_: src.models.components.text_encoder.simple_transformer_text_encoder.SimpleTransformerTextEncoder
+  vocab:                   # all words appearing in "a photo of a {class}" for CIFAR-10
+    - a
+    - photo
+    - of
+    - airplane
+    - automobile
+    - bird
+    - cat
+    - deer
+    - dog
+    - frog
+    - horse
+    - ship
+    - truck
+  max_length: 16
+  embed_dim: 256
+  transformer_width: 128
+  transformer_heads: 4
+  transformer_layers: 2
+  projection_hidden_dim: 256
+
+loss:
+  _target_: src.models.components.info_nce_loss.InfoNCELoss
+  init_temperature: 0.07
+  learnable_temperature: true
+
+num_classes: 10
+compile: false
